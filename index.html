@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebRTC Classroom (Mesh)</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="title">
+          <div class="h1">WebRTC Classroom</div>
+          <div class="subtitle">Mesh demo (teacher + up to 4 students), Chrome-only</div>
+        </div>
+        <div class="status">
+          <div id="connStatus" class="pill">Disconnected</div>
+          <div id="roomStatus" class="pill muted">No room</div>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="panel">
+          <div class="panelTitle">Join / Create</div>
+          <div class="row">
+            <label class="label">Name</label>
+            <input id="name" class="input" placeholder="e.g., Priyanshi" />
+          </div>
+          <div class="row">
+            <label class="label">Room ID</label>
+            <input id="roomId" class="input" placeholder="e.g., math-101" />
+          </div>
+          <div class="row buttons">
+            <button id="createRoom" class="btn primary">Create room (Teacher)</button>
+            <button id="joinRoom" class="btn">Join room (Student)</button>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="panelTitle">My controls</div>
+          <div class="row buttons">
+            <button id="toggleCam" class="btn">Camera: off</button>
+            <button id="toggleMic" class="btn">Mic: off</button>
+            <button id="hangup" class="btn danger" disabled>Leave room</button>
+          </div>
+          <div class="row buttons">
+            <button id="startScreenShare" class="btn" disabled>Start screen share (Teacher)</button>
+            <button id="stopScreenShare" class="btn" disabled>Stop screen share</button>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="panelTitle">Participants</div>
+          <div id="participants" class="participants"></div>
+
+          <div class="divider"></div>
+          <div class="panelTitle">ICE servers</div>
+          <div class="small">
+            Configure STUN/TURN by editing <code>.env</code> (server) and reloading. This client reads
+            config from <code>/config</code>.
+          </div>
+        </section>
+
+        <section class="stage">
+          <div class="stageHeader">
+            <div class="panelTitle">Video</div>
+            <div class="small" id="roleBadge">Role: -</div>
+          </div>
+
+          <div class="videos">
+            <div class="videoCard">
+              <div class="videoTitle">Me</div>
+              <video id="localVideo" autoplay playsinline muted></video>
+            </div>
+            <div id="remoteVideos" class="remoteGrid"></div>
+          </div>
+
+          <div class="logsWrap">
+            <div class="panelTitle">Logs</div>
+            <pre id="logs" class="logs"></pre>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/client.js"></script>
+  </body>
+</html>
+

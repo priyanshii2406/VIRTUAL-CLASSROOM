@@ -1,0 +1,16 @@
+{
+  "name": "webrtc-classroom-mesh",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WebRTC mesh classroom demo (teacher + up to 3-4 students) with Socket.IO signaling",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  }
+}
